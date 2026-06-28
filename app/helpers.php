@@ -34,9 +34,10 @@ function asset(string $path): string
  */
 function old(string $key, string $default = ''): string
 {
-    return isset($_SESSION['_old_input'][$key])
-        ? (string) $_SESSION['_old_input'][$key]
-        : $default;
+    // flashErrors() stores old POST data via Session::flash('old', $_POST),
+    // which lands in $_SESSION['_flash']['old'].
+    $value = $_SESSION['_flash']['old'][$key] ?? null;
+    return $value !== null ? e((string) $value) : $default;
 }
 
 /**

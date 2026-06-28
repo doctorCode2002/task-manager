@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 ob_start();
 $tasks = $tasks ?? [];
 $pendingCount   = count(array_filter($tasks, fn($t) => $t->status === 'pending'));

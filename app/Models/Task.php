@@ -15,6 +15,9 @@ class Task
     public ?string $imagePath;
     public string $createdAt;
     public string $updatedAt;
+    // Populated only by Task::all() (JOIN with users table)
+    public ?string $ownerFirstName = null;
+    public ?string $ownerLastName  = null;
 
     private function __construct(private Database $db) {}
 
@@ -41,8 +44,11 @@ class Task
         $t->description =       $row['description'];
         $t->status      =       $row['status'];
         $t->imagePath   =       $row['image_path'];
-        $t->createdAt   =       $row['created_at'];
-        $t->updatedAt   =       $row['updated_at'];
+        $t->createdAt      =       $row['created_at'];
+        $t->updatedAt      =       $row['updated_at'];
+        // Optionally set by all() when joined with users
+        $t->ownerFirstName = $row['first_name'] ?? null;
+        $t->ownerLastName  = $row['last_name']  ?? null;
         return $t;
     }
 
