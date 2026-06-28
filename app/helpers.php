@@ -37,7 +37,7 @@ function old(string $key, string $default = ''): string
     // flashErrors() stores old POST data via Session::flash('old', $_POST),
     // which lands in $_SESSION['_flash']['old'].
     $value = $_SESSION['_flash']['old'][$key] ?? null;
-    return $value !== null ? e((string) $value) : $default;
+    return $value !== null ? e((string) $value) : e($default);
 }
 
 /**
