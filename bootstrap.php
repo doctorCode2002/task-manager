@@ -34,9 +34,7 @@ require_once __DIR__ . '/app/helpers.php';
 $config = require __DIR__ . '/config/config.php';
 
 // ---------------------------------------------------------------------------
-// 3. Start session
-//    Session class will be added in a later task. For now, start directly.
+// 3. Start session via the Session class (sets strict_mode + httponly).
 // ---------------------------------------------------------------------------
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+use App\Core\Session;
+Session::start();
