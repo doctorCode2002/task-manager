@@ -23,6 +23,7 @@
     --success:       #16a34a;
     --success-light: #dcfce7;
     --error:         #dc2626;
+    --error-hover:   #b91c1c;
     --error-light:   #fee2e2;
     --warning:       #d97706;
     --warning-light: #fef3c7;
@@ -217,8 +218,8 @@ a:hover {
     border-color: var(--error);
 }
 .btn--danger:hover {
-    background: #b91c1c;
-    border-color: #b91c1c;
+    background: var(--error-hover);
+    border-color: var(--error-hover);
     color: #ffffff;
 }
 

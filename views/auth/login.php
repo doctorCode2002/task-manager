@@ -1,12 +1,6 @@
 <?php ob_start(); ?>
 <div class="auth-card">
     <h1 class="auth-title">Sign in</h1>
-    <?php if ($flash = \App\Core\Session::getFlash('error')): ?>
-        <div class="alert alert--error"><?= e($flash) ?></div>
-    <?php endif; ?>
-    <?php if ($flash = \App\Core\Session::getFlash('success')): ?>
-        <div class="alert alert--success"><?= e($flash) ?></div>
-    <?php endif; ?>
     <form method="post" action="?page=auth.login.post" novalidate>
         <?= csrf_field() ?>
         <div class="form-group">

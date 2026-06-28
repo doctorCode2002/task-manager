@@ -8,6 +8,12 @@
 </head>
 <body class="auth-body">
 <main class="auth-container">
+    <?php if ($flash = \App\Core\Session::getFlash('error')): ?>
+        <div class="alert alert--error"><?= e($flash) ?></div>
+    <?php endif; ?>
+    <?php if ($flash = \App\Core\Session::getFlash('success')): ?>
+        <div class="alert alert--success"><?= e($flash) ?></div>
+    <?php endif; ?>
     <?= $content ?? '' ?>
 </main>
 </body>
