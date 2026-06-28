@@ -1,0 +1,5 @@
+public/uploads/avatars/*
+public/uploads/tasks/*
+!public/uploads/avatars/.gitkeep
+!public/uploads/tasks/.gitkeep
+.superpowers/
