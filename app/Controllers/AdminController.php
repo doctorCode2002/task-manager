@@ -64,24 +64,22 @@ class AdminController extends Controller
 
     public function tasks(): void
     {
-        $currentUser = Auth::user($this->db);
-        $tasks       = Task::all($this->db);
+        $tasks = Task::all($this->db);
 
         $this->view('admin.tasks', [
             'title'       => 'Admin — Tasks',
-            'currentUser' => $currentUser,
+            'currentUser' => Auth::user($this->db),
             'tasks'       => $tasks,
         ]);
     }
 
     public function editTask(): void
     {
-        $task        = $this->getTask();
-        $currentUser = Auth::user($this->db);
+        $task = $this->getTask();
 
         $this->view('admin.task-edit', [
             'title'       => 'Admin — Edit Task',
-            'currentUser' => $currentUser,
+            'currentUser' => Auth::user($this->db),
             'task'        => $task,
         ]);
     }
@@ -104,14 +102,12 @@ class AdminController extends Controller
         $task->description = trim($_POST['description'] ?? '') ?: null;
         $task->status      = ($_POST['status'] ?? '') === 'completed' ? 'completed' : 'pending';
 
+        $oldImagePath = null;
         if (!empty($_FILES['image']['name'])) {
             $taskDir = dirname(__DIR__, 2) . '/public/uploads/tasks';
             try {
-                $oldPath         = $task->imagePath;
+                $oldImagePath    = $task->imagePath;
                 $task->imagePath = Upload::store($_FILES['image'], $taskDir, '/uploads/tasks/');
-                if ($oldPath) {
-                    Upload::delete($oldPath, dirname(__DIR__, 2) . '/public');
-                }
             } catch (\RuntimeException $e) {
                 Session::flash('error', 'Image upload failed: ' . $e->getMessage());
                 $this->redirect('admin.tasks.edit', ['id' => $task->id]);
@@ -119,6 +115,11 @@ class AdminController extends Controller
         }
 
         $task->update();
+
+        // Delete old image only after DB write succeeds
+        if ($oldImagePath) {
+            Upload::delete($oldImagePath, dirname(__DIR__, 2) . '/public');
+        }
 
         Session::flash('success', 'Task updated.');
         $this->redirect('admin.tasks');

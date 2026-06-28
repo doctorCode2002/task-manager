@@ -103,14 +103,12 @@ class TaskController extends Controller
         $task->description = trim($_POST['description'] ?? '') ?: null;
         $task->status      = ($_POST['status'] ?? '') === 'completed' ? 'completed' : 'pending';
 
+        $oldImagePath = null;
         if (!empty($_FILES['image']['name'])) {
             $taskDir = dirname(__DIR__, 2) . '/public/uploads/tasks';
             try {
-                $oldPath         = $task->imagePath;
+                $oldImagePath    = $task->imagePath;
                 $task->imagePath = Upload::store($_FILES['image'], $taskDir, '/uploads/tasks/');
-                if ($oldPath) {
-                    Upload::delete($oldPath, dirname(__DIR__, 2) . '/public');
-                }
             } catch (\RuntimeException $e) {
                 Session::flash('error', 'Image upload failed: ' . $e->getMessage());
                 $this->redirect('tasks.edit', ['id' => $task->id]);
@@ -118,6 +116,11 @@ class TaskController extends Controller
         }
 
         $task->update();
+
+        // Delete old image only after DB write succeeds
+        if ($oldImagePath) {
+            Upload::delete($oldImagePath, dirname(__DIR__, 2) . '/public');
+        }
 
         Session::flash('success', 'Task updated.');
         $this->redirect('tasks');
