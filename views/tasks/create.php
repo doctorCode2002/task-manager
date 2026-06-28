@@ -8,7 +8,7 @@ $errors = \App\Core\Session::getFlash('errors') ?? [];
 </div>
 
 <div class="card" style="max-width:640px">
-    <form method="post" action="?page=tasks.store" novalidate>
+    <form method="post" action="?page=tasks.store" enctype="multipart/form-data" novalidate>
         <?= csrf_field() ?>
         <div class="form-group <?= isset($errors['title']) ? 'form-group--error' : '' ?>">
             <label for="title">Title</label>
@@ -24,6 +24,10 @@ $errors = \App\Core\Session::getFlash('errors') ?? [];
             <?php if (isset($errors['description'])): ?>
                 <span class="form-error"><?= e($errors['description']) ?></span>
             <?php endif; ?>
+        </div>
+        <div class="form-group">
+            <label for="image">Image <span class="form-hint">optional, max 2 MB — JPEG, PNG, GIF, WebP</span></label>
+            <input type="file" id="image" name="image" accept="image/*">
         </div>
         <div class="flex gap-2">
             <button type="submit" class="btn btn--primary">Create task</button>

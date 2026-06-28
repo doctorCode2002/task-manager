@@ -7,6 +7,7 @@ use App\Core\Auth;
 use App\Core\Controller;
 use App\Core\Database;
 use App\Core\Session;
+use App\Core\Upload;
 use App\Models\Task;
 
 class TaskController extends Controller
@@ -55,6 +56,17 @@ class TaskController extends Controller
         $task->userId      = (int) $currentUser['id'];
         $task->title       = trim($_POST['title']);
         $task->description = trim($_POST['description'] ?? '') ?: null;
+
+        if (!empty($_FILES['image']['name'])) {
+            $taskDir = dirname(__DIR__, 2) . '/public/uploads/tasks';
+            try {
+                $task->imagePath = Upload::store($_FILES['image'], $taskDir, '/uploads/tasks/');
+            } catch (\RuntimeException $e) {
+                Session::flash('error', 'Image upload failed: ' . $e->getMessage());
+                $this->redirect('tasks.create');
+            }
+        }
+
         $task->save();
 
         Session::flash('success', 'Task created.');
@@ -90,6 +102,21 @@ class TaskController extends Controller
         $task->title       = trim($_POST['title']);
         $task->description = trim($_POST['description'] ?? '') ?: null;
         $task->status      = ($_POST['status'] ?? '') === 'completed' ? 'completed' : 'pending';
+
+        if (!empty($_FILES['image']['name'])) {
+            $taskDir = dirname(__DIR__, 2) . '/public/uploads/tasks';
+            try {
+                $oldPath         = $task->imagePath;
+                $task->imagePath = Upload::store($_FILES['image'], $taskDir, '/uploads/tasks/');
+                if ($oldPath) {
+                    Upload::delete($oldPath, dirname(__DIR__, 2) . '/public');
+                }
+            } catch (\RuntimeException $e) {
+                Session::flash('error', 'Image upload failed: ' . $e->getMessage());
+                $this->redirect('tasks.edit', ['id' => $task->id]);
+            }
+        }
+
         $task->update();
 
         Session::flash('success', 'Task updated.');

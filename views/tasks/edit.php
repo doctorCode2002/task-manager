@@ -9,7 +9,7 @@ $errors = \App\Core\Session::getFlash('errors') ?? [];
 </div>
 
 <div class="card" style="max-width:640px">
-    <form method="post" action="?page=tasks.update&id=<?= $task->id ?>" novalidate>
+    <form method="post" action="?page=tasks.update&id=<?= $task->id ?>" enctype="multipart/form-data" novalidate>
         <?= csrf_field() ?>
         <div class="form-group <?= isset($errors['title']) ? 'form-group--error' : '' ?>">
             <label for="title">Title</label>
@@ -32,6 +32,13 @@ $errors = \App\Core\Session::getFlash('errors') ?? [];
                 <option value="pending"   <?= old('status', $task->status) === 'pending'   ? 'selected' : '' ?>>Pending</option>
                 <option value="completed" <?= old('status', $task->status) === 'completed' ? 'selected' : '' ?>>Completed</option>
             </select>
+        </div>
+        <div class="form-group">
+            <label for="image">Replace image <span class="form-hint">optional, max 2 MB</span></label>
+            <?php if ($task->imagePath): ?>
+                <img src="<?= e($task->imagePath) ?>" alt="" class="avatar avatar--lg" style="margin-bottom:var(--sp-2)">
+            <?php endif; ?>
+            <input type="file" id="image" name="image" accept="image/*">
         </div>
         <div class="flex gap-2">
             <button type="submit" class="btn btn--primary">Save changes</button>
