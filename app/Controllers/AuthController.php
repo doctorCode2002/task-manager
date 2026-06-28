@@ -79,6 +79,7 @@ class AuthController extends Controller
 
     public function logout(): void
     {
+        $this->verifyCsrf();
         Auth::logout();
         Session::flash('success', 'You have been signed out.');
         $this->redirect('auth.login');

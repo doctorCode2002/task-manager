@@ -56,15 +56,12 @@ class ProfileController extends Controller
         $user->lastName  = trim($_POST['last_name']);
         $user->email     = trim($_POST['email']);
 
-        // Handle avatar upload if a file was submitted
+        $oldAvatarPath = null;
         if (!empty($_FILES['avatar']['name'])) {
             $avatarDir = dirname(__DIR__, 2) . '/public/uploads/avatars';
             try {
-                $oldPath          = $user->avatarPath;
+                $oldAvatarPath    = $user->avatarPath;
                 $user->avatarPath = Upload::store($_FILES['avatar'], $avatarDir, '/uploads/avatars/');
-                if ($oldPath) {
-                    Upload::delete($oldPath, dirname(__DIR__, 2) . '/public');
-                }
             } catch (\RuntimeException $e) {
                 Session::flash('error', 'Avatar upload failed: ' . $e->getMessage());
                 $this->redirect('profile');
@@ -72,6 +69,11 @@ class ProfileController extends Controller
         }
 
         $user->update();
+
+        // Delete old avatar only after DB write succeeds
+        if ($oldAvatarPath) {
+            Upload::delete($oldAvatarPath, dirname(__DIR__, 2) . '/public');
+        }
 
         // Refresh session cache so nav reflects the updated name/email
         Auth::login($this->db->fetch('SELECT * FROM users WHERE id = ?', [$user->id]));

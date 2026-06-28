@@ -1,4 +1,4 @@
-<?php ob_start(); ?>
+<?php declare(strict_types=1); ob_start(); ?>
 <div class="auth-card">
     <h1 class="auth-title">Sign in</h1>
     <form method="post" action="?page=auth.login.post" novalidate>
