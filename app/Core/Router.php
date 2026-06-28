@@ -3,12 +3,6 @@ declare(strict_types=1);
 
 namespace App\Core;
 
-use App\Controllers\HomeController;
-use App\Controllers\AuthController;
-use App\Controllers\TaskController;
-use App\Controllers\ProfileController;
-use App\Controllers\AdminController;
-
 final class Router
 {
     /** @var array<string, array{0: string, 1: string, 2: string}> */
