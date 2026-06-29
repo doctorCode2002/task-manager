@@ -3,3 +3,5 @@ public/uploads/tasks/*
 !public/uploads/avatars/.gitkeep
 !public/uploads/tasks/.gitkeep
 .superpowers/
+.claude/
+Project Title.pdf
